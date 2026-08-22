@@ -86,6 +86,14 @@
          updateIcon();
      });
 
+     document.addEventListener('visibilitychange', () => {
+         if (document.hidden) {
+             music.pause();
+         } else {
+             music.play().catch(() => {});
+         }
+     });
+
      const confettiColors = ['#00d9ff', '#ffb800', '#00a8cc', '#0f3460', '#ffffff'];
      const randomBetween = (min, max) => Math.random() * (max - min) + min;
 
