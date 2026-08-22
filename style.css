@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libertinus+Mono&display=swap');
+
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+body {
+               background: linear-gradient(135deg, #0b0c10 0%, #1b2735 50%, #0f3460 100%);
+            color: white;
+            overflow-x: hidden;
+}
+
+
+.main-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            justify-content: center;
+
+        }
+
+        .main-page::before {
+            content: '';
+            position: absolute;
+            top: -15%;
+            left: -15%;
+            width: 55%;
+            height: 55%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.28) 0%, transparent 70%);
+            filter: blur(70px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .main-page::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            right: -15%;
+            width: 55%;
+            height: 55%;
+            background: radial-gradient(circle, rgba(255, 184, 0, 0.22) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .main-page {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        .giant-number {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            font-size: 48vw;
+            font-weight: 1000;
+            line-height: 1;
+            font-family: "Libertinus Mono", monospace;
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.08);
+            background: linear-gradient(180deg, rgba(0, 217, 255, 0.07), rgba(255, 184, 0, 0.05));
+            background-clip: text;
+            -webkit-background-clip: text;
+            user-select: none;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-page h1 {
+            font-size: 4rem;
+            font-weight: 1000;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #00d9ff, #ffb800);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: "Libertinus Mono", monospace;
+            animation: slideDown 0.8s ease-out both;
+        }
+        .main-page h2{
+          margin-bottom: 2rem;
+          font-size: 2rem;
+          animation: slideDown 0.8s ease-out both;
+          animation-delay: 0.15s;
+        }
+
+        .data-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .data-info .dia {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin: 0;
+            margin-left: 0;
+            background: linear-gradient(90deg, #00d9ff, #ffb800);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: "Libertinus Mono", monospace;
+            animation: slideInLeft 0.8s ease-out both;
+            animation-delay: 0.3s;
+        }
+        .semana {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1.4;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.85);
+            animation: slideInRight 0.8s ease-out both;
+            animation-delay: 0.3s;
+        }
+
+        .main-cta {
+            animation: slideUp 0.8s ease-out both;
+            animation-delay: 0.45s;
+        }
+
+                .btn-primary {
+            background: linear-gradient(45deg, #0f3460, #00a8cc);
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 15px 40px rgba(0, 168, 204, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 16px 32px;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(55, 0, 255, 0.342);
+            border-color: var(--primary-alt);
+            transform: translateY(-1px);
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #0f3460, #00a8cc);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 168, 204, 0.4);
+        }
+
+        .confetti-container {
+            position: fixed;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .confetti-container.left {
+            left: 0;
+        }
+
+        .confetti-container.right {
+            right: 0;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            opacity: 0;
+            animation-name: confetti-burst;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes confetti-burst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg);
+            }
+            18% {
+                opacity: 1;
+                transform: translate(var(--x1), var(--y1)) rotate(calc(var(--r) * 0.4));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--x2), var(--y2)) rotate(var(--r));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 0 1.5rem;
+            }
+
+            .giant-number {
+                font-size: 70vw;
+            }
+
+            .main-page h1 {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+            }
+
+            .main-page h2 {
+                font-size: 1.3rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .data-info {
+                flex-direction: column;
+                gap: 0.4rem;
+                margin-bottom: 2rem;
+            }
+
+            .data-info .dia {
+                font-size: 2rem;
+            }
+
+            .semana {
+                font-size: 0.85rem;
+                text-align: center;
+            }
+
+            .btn-primary {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+
+            .music-toggle {
+                width: 46px;
+                height: 46px;
+                bottom: 16px;
+                right: 16px;
+            }
+        }
