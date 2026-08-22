@@ -36,76 +36,10 @@
 
  </div>
 
- <audio id="bg-music" src="toby fox - UNDERTALE Soundtrack - 54 Hotel.mp3" loop autoplay></audio>
-
  <div class="confetti-container left" id="confetti-left" aria-hidden="true"></div>
  <div class="confetti-container right" id="confetti-right" aria-hidden="true"></div>
 
- <button id="music-toggle" class="music-toggle" aria-label="Ativar/desativar música">
-     <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-         <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-     </svg>
-     <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-         <line x1="23" y1="9" x2="17" y2="15"></line>
-         <line x1="17" y1="9" x2="23" y2="15"></line>
-     </svg>
- </button>
-
  <script>
-     const music = document.getElementById('bg-music');
-     const toggleBtn = document.getElementById('music-toggle');
-     const iconOn = document.getElementById('icon-sound-on');
-     const iconOff = document.getElementById('icon-sound-off');
-
-     const updateIcon = () => {
-         iconOn.style.display = music.muted ? 'none' : 'block';
-         iconOff.style.display = music.muted ? 'block' : 'none';
-     };
-
-     music.play().catch(() => {
-         music.muted = true;
-         music.play().catch(() => {});
-         updateIcon();
-     });
-
-     const unlockSound = () => {
-         if (music.muted) {
-             music.muted = false;
-             updateIcon();
-         }
-         music.play().catch(() => {});
-     };
-     document.addEventListener('click', unlockSound, { once: true });
-     document.addEventListener('touchstart', unlockSound, { once: true });
-
-     toggleBtn.addEventListener('click', () => {
-         music.muted = !music.muted;
-         updateIcon();
-     });
-
-     let wasPlayingBeforeHide = false;
-     const pauseForBackground = () => {
-         if (!music.paused) {
-             wasPlayingBeforeHide = true;
-             music.pause();
-         }
-     };
-     const resumeFromBackground = () => {
-         if (wasPlayingBeforeHide && document.visibilityState === 'visible') {
-             wasPlayingBeforeHide = false;
-             music.play().catch(() => {});
-         }
-     };
-
-     document.addEventListener('visibilitychange', () => {
-         document.hidden ? pauseForBackground() : resumeFromBackground();
-     });
-     window.addEventListener('pagehide', pauseForBackground);
-     window.addEventListener('pageshow', resumeFromBackground);
-
      const confettiColors = ['#00d9ff', '#ffb800', '#00a8cc', '#0f3460', '#ffffff'];
      const randomBetween = (min, max) => Math.random() * (max - min) + min;
 
