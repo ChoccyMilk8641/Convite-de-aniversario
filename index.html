@@ -56,18 +56,34 @@
 
  <script>
      const music = document.getElementById('bg-music');
-     const tryPlay = () => music.play().catch(() => {});
-     tryPlay();
-     document.addEventListener('click', tryPlay, { once: true });
-     document.addEventListener('touchstart', tryPlay, { once: true });
-
      const toggleBtn = document.getElementById('music-toggle');
      const iconOn = document.getElementById('icon-sound-on');
      const iconOff = document.getElementById('icon-sound-off');
-     toggleBtn.addEventListener('click', () => {
-         music.muted = !music.muted;
+
+     const updateIcon = () => {
          iconOn.style.display = music.muted ? 'none' : 'block';
          iconOff.style.display = music.muted ? 'block' : 'none';
+     };
+
+     music.play().catch(() => {
+         music.muted = true;
+         music.play().catch(() => {});
+         updateIcon();
+     });
+
+     const unlockSound = () => {
+         if (music.muted) {
+             music.muted = false;
+             updateIcon();
+         }
+         music.play().catch(() => {});
+     };
+     document.addEventListener('click', unlockSound, { once: true });
+     document.addEventListener('touchstart', unlockSound, { once: true });
+
+     toggleBtn.addEventListener('click', () => {
+         music.muted = !music.muted;
+         updateIcon();
      });
 
      const confettiColors = ['#00d9ff', '#ffb800', '#00a8cc', '#0f3460', '#ffffff'];
