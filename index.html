@@ -86,13 +86,27 @@
          updateIcon();
      });
 
-     document.addEventListener('visibilitychange', () => {
-         if (document.hidden) {
+     let wasPlayingBeforeHide = false;
+     const pauseForBackground = () => {
+         if (!music.paused) {
+             wasPlayingBeforeHide = true;
              music.pause();
-         } else {
+         }
+     };
+     const resumeFromBackground = () => {
+         if (wasPlayingBeforeHide && document.visibilityState === 'visible') {
+             wasPlayingBeforeHide = false;
              music.play().catch(() => {});
          }
+     };
+
+     document.addEventListener('visibilitychange', () => {
+         document.hidden ? pauseForBackground() : resumeFromBackground();
      });
+     window.addEventListener('pagehide', pauseForBackground);
+     window.addEventListener('pageshow', resumeFromBackground);
+     window.addEventListener('blur', pauseForBackground);
+     window.addEventListener('focus', resumeFromBackground);
 
      const confettiColors = ['#00d9ff', '#ffb800', '#00a8cc', '#0f3460', '#ffffff'];
      const randomBetween = (min, max) => Math.random() * (max - min) + min;
